@@ -1,0 +1,2 @@
+[gpurun] slot after 349s
+{'seed': 1, 'code': '596853', 'guess': '569853', 'right': False, 'first3_rank': 6, 'tried': 6000, 'best': 0.16096709668636322, 'runner_up': 0.16573303937911987} 145s

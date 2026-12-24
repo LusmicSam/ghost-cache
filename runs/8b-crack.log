@@ -1,0 +1,7 @@
+[gpurun] all slots after 0s
+{'seed': 0, 'code': '794772', 'guess': None, 'right': False, 'skip': 0, 'bits': 0, 'tried': 21000, 'first3_rank': 33, 'best': 0.08106805384159088, 'runner_up': 0.09543340653181076} 304s
+{'seed': 1, 'code': '596853', 'guess': None, 'right': False, 'skip': 0, 'bits': 0, 'tried': 21000, 'first3_rank': 96, 'best': 0.19077937304973602, 'runner_up': 0.19264736771583557} 305s
+{'seed': 2, 'code': '096033', 'guess': '096033', 'right': True, 'skip': 0, 'bits': 0, 'tried': 2000, 'first3_rank': 0, 'best': 0.001241465681232512, 'runner_up': 0.06035318598151207} 30s
+{'seed': 3, 'code': '621429', 'guess': '621429', 'right': True, 'skip': 0, 'bits': 0, 'tried': 2000, 'first3_rank': 0, 'best': 0.0012939611915498972, 'runner_up': 0.08074738085269928} 30s
+{'seed': 4, 'code': '318031', 'guess': '318031', 'right': True, 'skip': 0, 'bits': 0, 'tried': 2000, 'first3_rank': 0, 'best': 0.001353419735096395, 'runner_up': 0.07710050046443939} 30s
+peak 4.8 GB

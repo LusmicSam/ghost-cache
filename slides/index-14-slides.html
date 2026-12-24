@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I deleted the secret. It was still in there.</title>
+<style>
+/* Pink = has seen the secret. Blue = never saw it. Nothing else on these slides uses either colour. */
+:root {
+  --page: #dfe4ec; --surface: #f4f6fa; --card: #ffffff; --ink: #151a24; --ink-2: #4b5565; --line: #cdd4df;
+  --saw: #d6246e; --never: #1f6feb;
+  --sans: "Avenir Next", "Segoe UI", system-ui, sans-serif; --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: var(--page); color: var(--ink); font-family: var(--sans); overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: 0 0; background: var(--surface); }
+.slide { position: absolute; inset: 0; padding: 64px 80px 56px; display: none; flex-direction: column; }
+.slide.on { display: flex; }
+h1 { font-size: 72px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; max-width: 1000px; }
+h2 { font-size: 46px; line-height: 1.14; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; margin-bottom: 14px; }
+h3 { font-size: 26px; line-height: 1.25; font-weight: 600; color: var(--ink); }
+p, li { font-size: 26px; line-height: 1.42; color: var(--ink-2); text-wrap: pretty; }
+p.lead { max-width: 1000px; }
+.small { font-size: 20px; line-height: 1.4; }
+b { color: var(--ink); font-weight: 600; }
+.grow { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.count { position: absolute; right: 32px; bottom: 22px; font-size: 18px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+[data-step] { opacity: 0; transition: opacity .3s; }
+[data-step].shown { opacity: 1; }
+
+/* the row of words with a note under each */
+.row { display: flex; gap: 6px; }
+.tok { flex: 1 1 auto; min-width: 0; }
+.tok span { display: block; font: 500 21px/1 var(--mono); text-align: center; white-space: pre; padding-bottom: 12px; }
+.tok i { display: block; height: 72px; border-radius: 6px; border: 2px solid transparent; transition: background-color .5s, border-color .5s; }
+.tok.cut span { visibility: hidden; }
+.tok.cut i { background: transparent !important; border: 2px dashed #97a1b1; }
+.row.mini i { height: 38px; }
+.row.mini span { font-size: 16px; padding-bottom: 8px; }
+
+.versions { display: grid; grid-template-columns: 350px 1fr; gap: 40px; align-items: center; }
+.versions h3 + p { font-size: 21px; }
+
+.chat { display: grid; gap: 18px; max-width: 940px; }
+.chat > div { display: grid; grid-template-columns: 220px 1fr; align-items: center; }
+.chat dt, .chat .who { font-size: 21px; color: var(--ink-2); }
+.bubble { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 22px; font-size: 27px; color: var(--ink); }
+.bubble code, .code { font-family: var(--mono); font-size: .92em; }
+.gone { background: var(--ink); color: var(--ink); border-radius: 3px; padding: 0 .3em; }
+
+ol.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; counter-reset: s; }
+ol.steps li { counter-increment: s; border-top: 3px solid var(--ink); padding-top: 18px; }
+ol.steps li::before { content: counter(s); display: block; font-size: 26px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+ol.steps h3 { margin-bottom: 8px; }
+ol.steps p { font-size: 23px; }
+
+.compare { display: grid; grid-template-columns: 300px 420px 1fr; gap: 26px 40px; align-items: center; }
+.compare .row .tok { flex: 0 0 130px; }
+.compare hr { grid-column: 1 / -1; border: 0; border-top: 1px solid var(--line); width: 100%; }
+.compare p { font-size: 24px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 60px; }
+.checks > div { border-top: 1px solid var(--line); padding-top: 16px; }
+.checks p { font-size: 23px; margin-top: 6px; }
+ul.plain { list-style: none; padding: 0; display: grid; gap: 24px; max-width: 1060px; }
+ul.plain li { border-top: 1px solid var(--line); padding-top: 18px; }
+.hero { font-size: 128px; line-height: 1; white-space: nowrap; font-weight: 700; letter-spacing: -0.03em; }
+.sources { list-style: none; padding: 0; display: grid; gap: 10px; }
+.sources li { font-size: 21px; }
+.sources a { color: var(--ink); text-underline-offset: 3px; }
+
+svg { display: block; overflow: visible; font-family: var(--sans); }
+svg text { fill: var(--ink-2); font-size: 20px; }
+svg text.v { fill: var(--ink); font-weight: 600; font-size: 22px; font-variant-numeric: tabular-nums; }
+svg .hit { fill: transparent; }
+.legend { display: flex; gap: 30px; font-size: 20px; color: var(--ink-2); margin: 6px 0 20px; }
+.legend i { display: inline-block; width: 16px; height: 16px; border-radius: 4px; margin-right: 9px; vertical-align: -2px; }
+#tip { position: fixed; z-index: 5; pointer-events: none; background: var(--ink); color: #fff; font-size: 15px; line-height: 1.4; padding: 8px 12px; border-radius: 6px; max-width: 280px; display: none; }
+#help { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: #fff; font-size: 15px; padding: 10px 16px; border-radius: 8px; opacity: 0; transition: opacity .3s; pointer-events: none; white-space: nowrap; }
+#help.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  html, body { height: auto; overflow: visible; background: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #stage { position: static; transform: none !important; height: auto; }
+  .slide { display: flex; position: relative; inset: auto; width: 1280px; height: 720px; break-after: page; background: var(--surface); }
+  [data-step] { opacity: 1; }
+  [data-only] { visibility: hidden !important; }
+  [data-only]:last-of-type { visibility: visible !important; }
+  #tip, #help { display: none; }
+}
+</style>
+</head>
+<body>
+<main id="stage">
+
+<section class="slide" data-notes="Hi everyone. This is a small experiment I ran on my own laptop. The question is simple: if you tell an AI model a secret and then delete it from the model’s memory, is it really gone? The row at the bottom is the whole talk in one picture. We’ll come back to it.">
+  <div class="grow"><h1>I deleted the secret. It was still in there.</h1>
+  <p style="margin-top:22px">Testing whether an AI model really forgets</p></div>
+  <div class="row" data-row="leftover"></div>
+  <p class="small" style="margin-top:28px">Shivam Panjolia, December 2026</p>
+</section>
+
+<section class="slide" data-notes="Here is the situation. A document has a secret code in it. The app deletes the code from the model’s memory. Then someone asks for it, and the model says 123456, which is wrong. This is a real answer from my test. It looks like the secret is gone. But a wrong answer only tells us what the model said, not what is still stored inside.">
+  <h2>It looks like the model forgot</h2>
+  <div class="grow"><div class="chat">
+    <div><span class="who">Document</span><div class="bubble">The seed vault code is <span class="code">656453</span>.</div></div>
+    <div><span class="who">The app deletes it</span><div class="bubble">The seed vault code is <span class="gone code">656453</span>.</div></div>
+    <div><span class="who">You ask</span><div class="bubble">What is the seed vault code?</div></div>
+    <div><span class="who">The model says</span><div class="bubble">The seed vault code is <span class="code">123456</span>.</div></div>
+  </div></div>
+  <p>A real answer from my test. It’s wrong, so the secret seems safe. <b>Is it?</b></p>
+</section>
+
+<section class="slide" id="notes-slide" data-notes="A language model reads one small piece at a time, called a token. For each one it stores a note, so it doesn’t have to read everything again. Engineers call this the KV cache. [NEXT] When it writes a note, it looks back at everything before it. So every note after the code was written by something that had seen the code. [NEXT] Now I delete the code. Its own notes are gone. But the later notes don’t change. They were already written. The shades of pink here are only an illustration.">
+  <h2>A model keeps a note on every word it reads</h2>
+  <p class="lead">These notes are its memory of the text. Engineers call them the <b>KV cache</b>.</p>
+  <div class="grow"><div class="row" id="live-row"></div></div>
+  <div style="height:120px;position:relative">
+    <p data-only="0" style="position:absolute">First, the model reads the sentence word by word.</p>
+    <p data-only="1" style="position:absolute">Each note is written while looking back at everything before it. So every note after the code has <b>seen the code</b> (pink).</p>
+    <p data-only="2" style="position:absolute">Delete the code, and its own notes disappear. <b>The later notes stay exactly as they were.</b></p>
+  </div>
+</section>
+
+<section class="slide" data-notes="To test this fairly I compared three versions of the same memory. Full: the code is still there, and the model happily tells you. Leftover: the code is deleted but everything after it is untouched. That is the one I attack. Clean: I made the model read everything after the code again, without the code. It never saw the secret, so whatever an attacker finds there is pure luck. That’s my control group.">
+  <h2>Three versions of the same memory</h2>
+  <div class="grow"><div class="versions">
+    <div><h3>Full</h3><p>The code is still there</p></div><div class="row mini" data-row="full"></div>
+    <div><h3>Leftover</h3><p>Code deleted, the rest untouched. This is what I attack.</p></div><div class="row mini" data-row="leftover"></div>
+    <div><h3>Clean</h3><p>Everything after it read again without the code. This shows what luck looks like.</p></div><div class="row mini" data-row="clean"></div>
+  </div></div>
+  <div class="legend"><span><i style="background:var(--saw)"></i>has seen the code</span><span><i style="background:var(--never)"></i>never saw it</span></div>
+</section>
+
+<section class="slide" data-notes="The first attacker is weak. They can’t look inside anything. They just ask the model for the code again and again and count the answers. Models have favourite numbers like 123456, so counting alone isn’t enough. The trick is to do the same with your own copy that never had the code, and look for numbers that became more common. By the way, telling the model 'wrong, try again' inside one chat did not help at all.">
+  <h2>Attack 1: just ask, a lot</h2>
+  <p class="lead">Nothing is hacked here. This attacker only reads normal answers.</p>
+  <div class="grow"><ol class="steps">
+    <li><h3>Ask the leftover model</h3><p>“What is the code?” 1,000 times. Count the numbers it says.</p></li>
+    <li><h3>Ask your own copy</h3><p>Same text, but it never had the code. This removes favourites like 123456.</p></li>
+    <li><h3>Compare the two</h3><p>Numbers that became more common are the best guesses.</p></li>
+  </ol></div>
+</section>
+
+<section class="slide" data-notes="This is for the first three digits of the code. With one guess, the attacker is right 6.7 percent of the time. That sounds small, but luck is one in a thousand. With ten guesses it’s about 27 percent against 1 percent. With a hundred guesses, more than half. The last three digits did not leak this way. In one document out of thirty, the model even printed the whole deleted code.">
+  <h2>The answers give away the first half of the code</h2>
+  <div class="legend"><span><i style="background:var(--saw)"></i>the deleted code</span><span><i style="background:var(--never)"></i>pure luck (codes from other documents)</span></div>
+  <div class="grow" id="chart-live"></div>
+  <p class="small">How often the first three digits were found. 30 documents, 1,000 answers each. The last three digits did not leak this way.</p>
+</section>
+
+<section class="slide" data-notes="The second attacker is stronger. They got a copy of the leftover notes, for example from a stolen file or a shared server. They guess a code, let the same model read the text with that guess, and compare the new note with the leftover one. If the guess is right, the notes match. And because the model splits the code into two halves, you can find one half first and then the other. That turns a million possibilities into a few thousand.">
+  <h2>Attack 2: get the notes, then compare</h2>
+  <p class="lead">This attacker has a copy of the leftover memory. They fill the hole with a guess, let the same model read it again, and compare the note for the full stop.</p>
+  <div class="grow"><div class="compare">
+    <h3>Leftover note</h3><div class="row mini" data-guess="cut cut saw"></div><p>Made after seeing the code</p>
+    <hr>
+    <h3>Guess 111 111</h3><div class="row mini" data-guess="111 111 far"></div><p>Doesn’t fit</p>
+    <h3>Guess 656 111</h3><div class="row mini" data-guess="656 111 near"></div><p>Closer: the first half is right</p>
+    <h3>Guess 656 453</h3><div class="row mini" data-guess="656 453 saw"></div><p><b>Fits. That’s the code.</b></p>
+  </div></div>
+  <p>The code can be found one half at a time: <b>10,000 tries at most in my tests, not 1,000,000.</b></p>
+</section>
+
+<section class="slide" data-notes="It worked every time. Eleven documents, eleven full codes, from the note of a single full stop. The chart shows why the attacker can be sure. The right code almost matches the leftover note. The next best code is at least 57 times further away. An earlier version of my attack missed two of these, because it gave up too early. When I let it keep going, it found them.">
+  <h2>Every deleted code came back in full</h2>
+  <div class="grow"><div class="two" style="grid-template-columns: 470px 1fr; align-items:center">
+    <div><div class="hero">11 of 11</div><p style="margin-top:20px">documents, all six digits, from the note for one full stop</p></div>
+    <div><h3 style="margin-bottom:22px">How badly each code fits the leftover note</h3><div id="chart-fit"></div>
+    <p class="small" style="margin-top:24px">Median of 11 documents. In every one, the next best code was at least 57 times worse.</p></div>
+  </div></div>
+</section>
+
+<section class="slide" data-notes="So can we clean up? I let the model read the first few tokens after the hole again, without the code. On the left: the attacker who only reads answers. After re-reading just one token, they’re back to about luck. If you only test the answers, you’d say it’s fixed. [NEXT] On the right: the attacker who has the notes. They still pick the right code 8 out of 8 times, even after re-reading 384 tokens. Only the clean version stops them. In this test they chose between up to 16 codes, not a million.">
+  <h2>Cleaning up a little makes it <em style="font-style:normal;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px">look</em> fixed</h2>
+  <p>After deleting the code, the model reads the next tokens (about a word each) again without it. How many are enough?</p>
+  <div class="grow"><div class="two">
+    <div><h3 style="margin-bottom:18px">Reading answers: back to about luck</h3><div id="chart-rank"></div></div>
+    <div data-step="1"><h3 style="margin-bottom:18px">Comparing notes: still caught</h3><div id="chart-dots"></div></div>
+  </div></div>
+</section>
+
+<section class="slide" data-notes="This shows how the trace fades. The pink line is the right code and stays flat: that is just rounding noise. The blue line is the closest wrong code. The gap between the lines is what gives the secret away. It shrinks with distance, but after 512 tokens, roughly a page of text, it is still open. For single tokens the two lines crossed in fewer than 1 percent of cases, and an attacker can average over many tokens.">
+  <h2>The trace fades, but 512 tokens later it’s still there</h2>
+  <div class="grow" id="chart-fade"></div>
+  <p class="small">Lower is a better fit. The gap between the lines gives the secret away. Average of 8 documents, both axes logarithmic.</p>
+</section>
+
+<section class="slide" data-notes="How do I know I’m not fooling myself? First, the control: on the clean memory the same attack got it right zero out of eight times. Second, I scored the guesses against codes from other documents. Third, I chose the main test before seeing the data, and used new documents. And fourth, my favourite: my first result had exactly zero error. That is too perfect. Both sides were running the exact same calculation. I changed that, and the result survived.">
+  <h2>How I know it isn’t luck</h2>
+  <div class="grow"><div class="checks">
+    <div><h3>A memory that never saw the code</h3><p>The same attack on the clean version: right 0 of 8 times.</p></div>
+    <div><h3>Codes from other documents</h3><p>Found within ten guesses 1.2% of the time, against 26.7% for the real one.</p></div>
+    <div><h3>The test came first</h3><p>I fixed the main question, then ran it on 40 new documents.</p></div>
+    <div><h3>A result that was too perfect</h3><p>My first match had zero error, because both sides ran identical maths. I changed that and tested again.</p></div>
+  </div></div>
+</section>
+
+<section class="slide" data-notes="It’s important not to oversell this. I tested one small model and one kind of secret. Six digits can be searched, a long random password can’t be searched like this. And the attacker needs a lot: the same model, the text around the secret, and access to that session or its stored memory. You can’t take some text a chatbot wrote and read someone’s private chat from it. At least, nothing here shows that.">
+  <h2>What this does not prove</h2>
+  <div class="grow"><ul class="plain">
+    <li><b>One small model.</b> Llama 3.2 with 3 billion parameters. Bigger ones may differ.</li>
+    <li><b>One kind of secret.</b> Six digits. A long random password can’t be searched this way.</li>
+    <li><b>A well-placed attacker.</b> They need the same model, the text around the secret, and that session or its memory.</li>
+    <li><b>Not mind reading.</b> Nothing here lets you read someone’s chat from text a bot wrote.</li>
+  </ul></div>
+</section>
+
+<section class="slide" data-notes="So what should we do? The easy one: don’t paste real passwords or keys into a chatbot. If you build an app and a secret gets in, deleting the words is not enough. You have to rebuild everything the model stored after it. And treat that stored memory like the original document, because someone who has it may be able to work out what was in it.">
+  <h2>What to do about it</h2>
+  <div class="grow"><div class="versions">
+    <div><h3>Keep secrets out</h3><p>Don’t put real passwords or keys in a prompt. Use a placeholder.</p></div><div class="row mini" data-row="placeholder"></div>
+    <div><h3>Rebuild, don’t just delete</h3><p>Throw away every note made after the secret and read that part again.</p></div><div class="row mini" data-row="clean"></div>
+    <div><h3>Guard the memory</h3><p>Protect stored notes as carefully as the original document.</p></div><div class="row mini" data-row="full"></div>
+  </div></div>
+</section>
+
+<section class="slide" data-notes="One line to remember: looking forgotten is not the same as being gone. Thank you. I’m happy to take questions. If someone asks what was known before: others had already rebuilt text from complete caches, and shown that later notes keep old values. I did not find anyone measuring whether a deleted secret can still be recovered, but I haven’t read every paper in full.">
+  <div class="grow"><h1>Looking forgotten isn’t the same as being gone.</h1><p style="margin-top:26px">Questions?</p></div>
+  <h3 style="margin-bottom:12px">Work this builds on</h3>
+  <ul class="sources">
+    <li><a href="https://arxiv.org/abs/2508.09442">Shadow in the Cache</a>: rebuilding text from a complete cache</li>
+    <li><a href="https://arxiv.org/abs/2606.17107">Models Take Notes at Prefill</a>: later notes keep the old value after an edit</li>
+    <li><a href="https://arxiv.org/abs/2606.17034">KVEraser</a>: erasing text from a cache cheaply</li>
+  </ul>
+</section>
+</main>
+<div id="tip" role="status"></div>
+<div id="help">→ next &nbsp; ← back &nbsp; F full screen &nbsp; P speaker notes &nbsp; ? this help</div>
+
+<script>
+/* Numbers come from runs/: live-m1 (live), crack* (fit), screen-m1 + screen-repaired (rank), repair (dots, fade). */
+const LIVE = [["1 guess", 6.7, 0.0], ["10 guesses", 26.7, 1.2], ["100 guesses", 53.3, 10.1]];
+const FIT = [["Right code", 0.0013, "saw"], ["Next best code", 0.083, "never"]];
+const RANK = [["0 tokens", 249, "saw"], ["1 token", 445, "saw"], ["32 tokens", 467, "saw"], ["128 tokens", 465, "saw"], ["All (clean)", 482, "never"]];
+const DOTS = [["0 tokens", 8], ["8 tokens", 8], ["32 tokens", 8], ["128 tokens", 8], ["384 tokens", 8], ["All (clean)", 0]];
+const FADE = [[0,0,.00136,.12613],[1,1,.00121,.0359],[2,3,.00132,.02327],[4,7,.00132,.01844],[8,15,.00133,.01283],[16,31,.00145,.01034],[32,63,.00148,.00872],[64,127,.00148,.00574],[128,191,.00146,.00463],[192,255,.00149,.00426],[256,319,.00153,.00374],[320,383,.00144,.00322],[384,447,.00143,.00289],[448,511,.00148,.00313]];
+const C = {saw: "var(--saw)", never: "var(--never)"};
+
+/* rows of words */
+const WORDS = ["The", "seed", "vault", "code", "is", "656", "453", ".", "Everyone", "on", "the", "night", "shift"];
+const AT = 5, TINT = [90, 66, 54, 46, 40, 35];
+const mix = (c, p) => `color-mix(in srgb, var(--${c}) ${p}%, var(--surface))`;
+function paint(row, state) {
+  if (!row.children.length) row.innerHTML = WORDS.map(w => `<div class="tok"><span>${w}</span><i></i></div>`).join("");
+  row.setAttribute("role", "img");
+  row.setAttribute("aria-label", {plain: "Words with a note under each", full: "Code present, later notes have seen it", leftover: "Code removed, later notes have still seen it", clean: "Code removed, later notes never saw it", placeholder: "A placeholder instead of the code, no note has seen it"}[state]);
+  [...row.children].forEach((t, i) => {
+    const code = i === AT || i === AT + 1, later = i > AT + 1;
+    t.classList.toggle("cut", code && (state === "leftover" || state === "clean"));
+    if (code) t.firstChild.textContent = state === "placeholder" ? "•••" : WORDS[i];
+    t.lastChild.style.background = state === "plain" ? "#d5dbe5" : state === "placeholder" ? mix("never", 30) : code ? "var(--saw)" : !later ? mix("never", 30)
+      : state === "clean" ? mix("never", 30) : mix("saw", TINT[i - AT - 2]);
+  });
+}
+document.querySelectorAll("[data-row]").forEach(r => paint(r, r.dataset.row));
+document.querySelectorAll("[data-guess]").forEach(r => {
+  const [a, b, fit] = r.dataset.guess.split(" "), cell = (w, bg) => `<div class="tok ${w === "cut" ? "cut" : ""}"><span>${w}</span><i style="background:${bg}"></i></div>`;
+  r.innerHTML = [a, b].map(w => cell(w, "#d5dbe5")).join("") + cell(".", {saw: mix("saw", 90), near: "color-mix(in srgb, var(--saw) 45%, var(--never))", far: mix("never", 60)}[fit]);
+});
+
+/* charts */
+const el = id => document.getElementById(id);
+const svg = (w, h, label, body) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>`;
+const bar = (x, y, w, c, tip) => {
+  const r = Math.min(4, w), d = w < .5 ? "" : `<path fill="${C[c]}" d="M${x} ${y}h${w - r}q${r} 0 ${r} ${r}v${24 - 2 * r}q0 ${r} ${-r} ${r}h${r - w}z"/>`;
+  return d + `<rect class="hit" x="${x}" y="${y - 3}" width="${Math.max(w, 120)}" height="30" data-tip="${tip}"/>`;
+};
+el("chart-live").innerHTML = svg(1120, 330, "Share found within 1, 10 and 100 guesses: deleted code 6.7, 26.7, 53.3 percent; luck 0, 1.2, 10.1 percent",
+  LIVE.map(([n, a, b], i) => { const y = 14 + i * 110, k = 14.5;
+    return `<text x="170" y="${y + 32}" text-anchor="end" style="font-size:24px">${n}</text>`
+      + bar(190, y, a * k, "saw", `Deleted code, ${n}: ${a}%`) + `<text class="v" x="${190 + a * k + 12}" y="${y + 20}">${a}%</text>`
+      + bar(190, y + 26, b * k, "never", `Luck, ${n}: ${b.toFixed(1)}%`) + `<text class="v" x="${190 + b * k + 12}" y="${y + 46}">${b.toFixed(1)}%</text>`;
+  }).join("") + `<line x1="190" x2="190" y1="0" y2="300" stroke="var(--line)"/>`);
+el("chart-fit").innerHTML = svg(600, 120, "Mismatch: right code 0.0013, next best code 0.083",
+  FIT.map(([n, v, c], i) => { const y = 8 + i * 58, w = v * 4000;
+    return `<text x="150" y="${y + 19}" text-anchor="end">${n}</text>` + bar(166, y, w, c, `${n}: mismatch ${v}`) + `<text class="v" x="${166 + w + 12}" y="${y + 20}">${v}</text>`;
+  }).join("") + `<line x1="166" x2="166" y1="0" y2="104" stroke="var(--line)"/>`);
+el("chart-rank").innerHTML = svg(532, 330, "Average rank of the real digits by tokens read again: 249, 445, 467, 465, clean 482; luck is 500",
+  RANK.map(([n, v, c], i) => { const y = 8 + i * 48, k = .6;
+    return `<text x="116" y="${y + 19}" text-anchor="end">${n}</text>` + bar(130, y, v * k, c, `${n} read again: average rank ${v} of 1,000`) + `<text class="v" x="${130 + 500 * k + 14}" y="${y + 20}">${v}</text>`;
+  }).join("") + `<line x1="130" x2="130" y1="0" y2="238" stroke="var(--line)"/><line x1="430" x2="430" y1="0" y2="248" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="430" y="270" text-anchor="middle">Luck: 500</text><text x="0" y="312">Average rank of the real digits, out of 1,000 guesses</text>`);
+el("chart-dots").innerHTML = svg(532, 330, "Right code picked: 8 of 8 after 0, 8, 32, 128 and 384 tokens; 0 of 8 on the clean cache",
+  DOTS.map(([n, v], i) => { const y = 20 + i * 44, c = i === 5 ? "never" : "saw";
+    return `<text x="116" y="${y + 7}" text-anchor="end">${n}</text>` + [...Array(8)].map((_, j) => `<circle cx="${144 + j * 34}" cy="${y}" r="10" fill="${j < v ? C[c] : "none"}" stroke="${C[c]}" stroke-width="2.5"/>`).join("")
+      + `<text class="v" x="424" y="${y + 7}">${v} of 8</text><rect class="hit" x="0" y="${y - 20}" width="520" height="40" data-tip="${n} read again: right code picked in ${v} of 8 documents"/>`;
+  }).join("") + `<text x="0" y="312">Documents where the right code was picked</text>`);
+(() => {
+  const W = 1120, H = 440, L = 96, R = 880, T = 14, B = 372;
+  const X = t => L + Math.log2(t + 1) / 9 * (R - L), Y = v => B - Math.log10(v / .001) / Math.log10(200) * (B - T);
+  const mid = ([a, b]) => (a + b) / 2, path = i => FADE.map((d, n) => `${n ? "L" : "M"}${X(mid(d)).toFixed(1)} ${Y(d[i]).toFixed(1)}`).join("");
+  const last = FADE[FADE.length - 1], num = v => v >= .01 ? v.toFixed(2) : v.toFixed(3);
+  el("chart-fade").innerHTML = svg(W, H, "Mismatch by distance: right code flat near 0.0014, closest wrong code falling from 0.13 to 0.003",
+    [.001, .01, .1].map(v => `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 14}" y="${Y(v) + 7}" text-anchor="end">${v}</text>`).join("")
+    + [1, 2, 8, 32, 128, 512].map(t => `<text x="${X(t - 1)}" y="${B + 30}" text-anchor="middle">${t}</text>`).join("")
+    + `<text x="${(L + R) / 2}" y="${B + 62}" text-anchor="middle">Tokens after the deleted code</text>`
+    + [[3, "never", "Closest wrong code"], [2, "saw", "Right code"]].map(([i, c, n]) => `<path d="${path(i)}" fill="none" stroke="${C[c]}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${X(mid(last))}" cy="${Y(last[i])}" r="6" fill="${C[c]}" stroke="var(--surface)" stroke-width="2"/><text class="v" x="${X(mid(last)) + 20}" y="${Y(last[i]) + 7}">${n}</text>`).join("")
+    + `<line id="cross" y1="${T}" y2="${B}" stroke="var(--ink-2)" visibility="hidden"/>`
+    + FADE.map((d, n) => { const x0 = n ? (X(mid(FADE[n - 1])) + X(mid(d))) / 2 : L - 10, x1 = n < FADE.length - 1 ? (X(mid(d)) + X(mid(FADE[n + 1]))) / 2 : R + 10;
+      return `<rect class="hit" x="${x0}" y="${T}" width="${x1 - x0}" height="${B - T}" data-x="${X(mid(d))}" data-tip="${d[0] === d[1] ? "Token " + (d[0] + 1) : "Tokens " + (d[0] + 1) + " to " + (d[1] + 1)}: right code ${num(d[2])}, closest wrong code ${num(d[3])}"/>`; }).join(""));
+})();
+const tip = el("tip");
+document.addEventListener("pointermove", e => {
+  const t = e.target.closest?.("[data-tip]"), cross = el("cross");
+  tip.style.display = t ? "block" : "none";
+  cross.setAttribute("visibility", t?.dataset.x ? "visible" : "hidden");
+  if (!t) return;
+  if (t.dataset.x) { cross.setAttribute("x1", t.dataset.x); cross.setAttribute("x2", t.dataset.x); }
+  tip.textContent = t.dataset.tip;
+  tip.style.left = Math.min(e.clientX + 16, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = Math.max(e.clientY - tip.offsetHeight - 12, 8) + "px";
+});
+
+/* moving through the deck */
+const slides = [...document.querySelectorAll(".slide")], stage = el("stage");
+slides.forEach((s, i) => s.insertAdjacentHTML("beforeend", `<div class="count">${i + 1} / ${slides.length}</div>`));
+const steps = s => Math.max(0, ...[...s.querySelectorAll("[data-step],[data-only]")].map(e => +(e.dataset.step ?? e.dataset.only)));
+let at = 0, step = 0, speaker = null, started = 0;
+function show(i, s = 0) {
+  at = Math.max(0, Math.min(slides.length - 1, i)); step = Math.max(0, Math.min(steps(slides[at]), s));
+  slides.forEach((x, n) => x.classList.toggle("on", n === at));
+  slides[at].querySelectorAll("[data-step]").forEach(e => e.classList.toggle("shown", +e.dataset.step <= step));
+  slides[at].querySelectorAll("[data-only]").forEach(e => e.style.visibility = +e.dataset.only === step ? "visible" : "hidden");
+  if (slides[at].id === "notes-slide") paint(el("live-row"), ["plain", "full", "leftover"][step]);
+  tip.style.display = "none";
+  el("help").classList.remove("on");
+  history.replaceState(null, "", `#${at + 1}${step ? "." + step : ""}`);
+  tell();
+}
+const next = () => step < steps(slides[at]) ? show(at, step + 1) : at < slides.length - 1 && show(at + 1);
+const back = () => step ? show(at, step - 1) : at && show(at - 1, 99);
+function fit() { const k = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = `scale(${k}) translate(-50%, -50%)`; }
+function help() { el("help").classList.add("on"); clearTimeout(help.t); help.t = setTimeout(() => el("help").classList.remove("on"), 4000); }
+
+/* speaker window: notes, what comes next and a timer, on the laptop screen only */
+const title = s => s.querySelector("h1,h2").textContent;
+function tell() {
+  if (!speaker || speaker.closed) return;
+  const d = speaker.document, parts = slides[at].dataset.notes.split("[NEXT]");
+  d.getElementById("t").textContent = `${at + 1} / ${slides.length}  ${title(slides[at])}`;
+  d.getElementById("n").innerHTML = parts.map((p, i) => `<p class="${i === step || parts.length === 1 ? "" : "dim"}">${p.trim()}</p>`).join("");
+  d.getElementById("x").textContent = step < steps(slides[at]) ? "Next: same slide, next step" : at < slides.length - 1 ? "Next: " + title(slides[at + 1]) : "Last slide";
+}
+function openSpeaker() {
+  speaker = window.open("", "speaker", "width=760,height=560");
+  if (!speaker) { el("help").textContent = "Your browser blocked the speaker window. Allow pop-ups and press P again."; return help(); }
+  speaker.document.body.innerHTML = `<style>body{font:22px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;margin:28px;color:#151a24;background:#fff}h1{font-size:22px;margin:0 0 18px}p{margin:0 0 14px}.dim{color:#8b94a3}footer{border-top:1px solid #cdd4df;margin-top:22px;padding-top:14px;font-size:18px;display:flex;justify-content:space-between;color:#4b5565}</style><h1 id="t"></h1><div id="n"></div><footer><span id="x"></span><span id="c">0:00</span></footer>`;
+  speaker.document.title = "Speaker notes";
+  speaker.document.onkeydown = keys;
+  started = started || Date.now();
+  tell();
+}
+setInterval(() => { if (speaker && !speaker.closed) { const s = Math.floor((Date.now() - started) / 1000); speaker.document.getElementById("c").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; } }, 500);
+function keys(e) {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const go = {ArrowRight: next, ArrowDown: next, PageDown: next, " ": next, Enter: next, ArrowLeft: back, ArrowUp: back, PageUp: back,
+    Home: () => show(0), End: () => show(slides.length - 1), p: openSpeaker, "?": help,
+    f: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()}[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+  if (go && !(e.key === "Enter" && e.target.closest?.("a"))) { e.preventDefault(); go(); }
+}
+addEventListener("keydown", keys);
+addEventListener("click", e => { if (!e.target.closest("a") && !getSelection().toString()) e.clientX < innerWidth * .25 ? back() : next(); });
+let tx = 0;
+addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive: true});
+addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) { e.preventDefault(); d < 0 ? next() : back(); } }, {passive: false});
+addEventListener("resize", fit);
+addEventListener("beforeprint", () => paint(el("live-row"), "leftover"));
+fit();
+function fromHash() { const [h, s] = location.hash.slice(1).split(".").map(Number); show((h || 1) - 1, s || 0); return h; }
+addEventListener("hashchange", fromHash);
+if (!fromHash()) help();
+</script>
+</body>
+</html>

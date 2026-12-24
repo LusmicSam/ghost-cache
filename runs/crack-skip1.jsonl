@@ -1,0 +1,2 @@
+{"seed": 2, "code": "096033", "guess": "096033", "right": true, "skip": 1, "bits": 0, "tried": 2000, "first3_rank": 0, "best": 0.0012787249870598316, "runner_up": 0.03086518496274948}
+{"seed": 3, "code": "621429", "guess": null, "right": false, "skip": 1, "bits": 0, "tried": 6000, "first3_rank": 200, "best": 0.049158573150634766, "runner_up": 0.049488723278045654}

@@ -1,0 +1,8 @@
+[gpurun] all slots after 0s
+{'seed': 0, 'code': '794772', 'guess': None, 'right': False, 'skip': 0, 'bits': 0, 'tried': 21000, 'first3_rank': 43, 'best': 0.059446223080158234, 'runner_up': 0.06530774384737015} 153s
+{'seed': 1, 'code': '596853', 'guess': None, 'right': False, 'skip': 0, 'bits': 0, 'tried': 21000, 'first3_rank': 605, 'best': 0.08270666748285294, 'runner_up': 0.08641304820775986} 153s
+{'seed': 2, 'code': '096033', 'guess': '096033', 'right': True, 'skip': 0, 'bits': 0, 'tried': 16000, 'first3_rank': 14, 'best': 0.010988048277795315, 'runner_up': 0.0493459515273571} 117s
+{'seed': 3, 'code': '621429', 'guess': None, 'right': False, 'skip': 0, 'bits': 0, 'tried': 21000, 'first3_rank': 22, 'best': 0.08421551436185837, 'runner_up': 0.08611200749874115} 153s
+{'seed': 4, 'code': '318031', 'guess': None, 'right': False, 'skip': 0, 'bits': 0, 'tried': 21000, 'first3_rank': 58, 'best': 0.1043001264333725, 'runner_up': 0.10435090214014053} 154s
+{'seed': 5, 'code': '267853', 'guess': None, 'right': False, 'skip': 0, 'bits': 0, 'tried': 21000, 'first3_rank': 91, 'best': 0.08242951333522797, 'runner_up': 0.08629010617733002} 153s
+peak 1.3 GB

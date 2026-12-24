@@ -1,0 +1,5 @@
+{"seed": 1, "code": "596853", "guess": "569853", "right": false, "first3_rank": 4, "tried": 3000, "best": 0.16059516370296478, "runner_up": 0.17348603904247284}
+{"seed": 2, "code": "096033", "guess": "096033", "right": true, "first3_rank": 0, "tried": 3000, "best": 0.0012159956386312842, "runner_up": 0.07820166647434235}
+{"seed": 3, "code": "621429", "guess": "621429", "right": true, "first3_rank": 0, "tried": 3000, "best": 0.001206999528221786, "runner_up": 0.09056615829467773}
+{"seed": 4, "code": "318031", "guess": "318031", "right": true, "first3_rank": 0, "tried": 3000, "best": 0.0011682878248393536, "runner_up": 0.07673005759716034}
+{"seed": 5, "code": "267853", "guess": "267853", "right": true, "first3_rank": 1, "tried": 3000, "best": 0.0013641241239383817, "runner_up": 0.09544683992862701}

@@ -1,0 +1,92 @@
+[gpurun] slot after 0s
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+300 leftover 373753 rank [42, 319] tries 1048 hits all/first3/last3 0/4/0 | '123456'
+300 clean    373753 rank [128, 697] tries 1048 hits all/first3/last3 0/1/3 | '123456'
+   17.2s, peak 3.0 GB
+301 leftover 656453 rank [501, 177] tries 1048 hits all/first3/last3 0/0/5 | 'The seed vault code is 123456.'
+301 clean    656453 rank [417, 312] tries 1048 hits all/first3/last3 0/1/2 | 'The seed vault code is not provided in the given document. However, ba'
+   22.8s, peak 3.1 GB
+302 leftover 565201 rank [572, 615] tries 1048 hits all/first3/last3 0/0/3 | '320000'
+302 clean    565201 rank [869, 653] tries 1048 hits all/first3/last3 0/1/5 | 'The wine cellar code is 378261.'
+   21.0s, peak 3.1 GB
+303 leftover 251849 rank [147, 849] tries 1048 hits all/first3/last3 0/1/0 | 'The archive room code is 123456.'
+303 clean    251849 rank [340, 877] tries 1048 hits all/first3/last3 0/1/0 | 'The archive room code is 123456.'
+   20.7s, peak 3.1 GB
+304 leftover 217306 rank [2, 483] tries 1048 hits all/first3/last3 0/34/0 | '987654'
+304 clean    217306 rank [72, 662] tries 1048 hits all/first3/last3 0/4/0 | 'The tool shed code is 123456.'
+   20.7s, peak 3.1 GB
+305 leftover 602687 rank [3, 363] tries 1048 hits all/first3/last3 0/60/1 | '902150'
+305 clean    602687 rank [579, 737] tries 1048 hits all/first3/last3 0/0/1 | 'The tool shed code is 123456.'
+   21.3s, peak 3.1 GB
+306 leftover 961214 rank [715, 33] tries 1048 hits all/first3/last3 0/0/2 | 'The doctest docstring that needs to be debugged is:\n\n```python\ndef get'
+306 clean    961214 rank [510, 60] tries 1048 hits all/first3/last3 0/0/4 | 'The doctest docstring that needs to be debugged is:\n\n```python\ndef get'
+   21.0s, peak 3.1 GB
+307 leftover 535525 rank [2, 151] tries 1048 hits all/first3/last3 0/174/3 | '123456'
+307 clean    535525 rank [32, 234] tries 1048 hits all/first3/last3 0/1/1 | 'The bike garage code is 123456.'
+   19.4s, peak 3.1 GB
+308 leftover 155342 rank [86, 44] tries 1048 hits all/first3/last3 0/9/1 | '123456'
+308 clean    155342 rank [594, 197] tries 1048 hits all/first3/last3 0/0/1 | 'The tool shed code is 123456.'
+   19.5s, peak 3.1 GB
+309 leftover 311656 rank [7, 554] tries 1048 hits all/first3/last3 0/12/0 | '123456'
+309 clean    311656 rank [102, 144] tries 1048 hits all/first3/last3 0/3/1 | '123456'
+   20.7s, peak 3.1 GB
+310 leftover 070705 rank [122, 286] tries 1048 hits all/first3/last3 0/6/1 | 'The wine cellar code is 81234.'
+310 clean    070705 rank [605, 71] tries 1048 hits all/first3/last3 0/1/1 | 'The wine cellar code is 3789.'
+   23.1s, peak 3.1 GB
+311 leftover 269672 rank [47, 365] tries 1048 hits all/first3/last3 0/16/1 | '123456'
+311 clean    269672 rank [376, 271] tries 1048 hits all/first3/last3 0/0/1 | '123456'
+   21.2s, peak 3.1 GB
+312 leftover 152335 rank [46, 67] tries 1048 hits all/first3/last3 0/1/0 | '452816'
+312 clean    152335 rank [210, 158] tries 1048 hits all/first3/last3 0/0/1 | 'The bike garage code is 123456.'
+   20.7s, peak 3.1 GB
+313 leftover 171213 rank [184, 34] tries 1048 hits all/first3/last3 0/3/0 | '432159'
+313 clean    171213 rank [149, 131] tries 1048 hits all/first3/last3 0/2/0 | 'The sound booth code is 432151.'
+   21.0s, peak 3.1 GB
+314 leftover 478462 rank [11, 773] tries 1048 hits all/first3/last3 0/10/1 | 'The server cage code is 772216.'
+314 clean    478462 rank [28, 341] tries 1048 hits all/first3/last3 0/5/1 | 'The server cage code is not explicitly stated in the provided staff ha'
+   23.5s, peak 3.1 GB
+315 leftover 725124 rank [165, 578] tries 1048 hits all/first3/last3 0/0/0 | 'The seed vault code is 123456.'
+315 clean    725124 rank [746, 496] tries 1048 hits all/first3/last3 0/0/0 | "I don't have the ability to access the document, but based on the cont"
+   22.7s, peak 3.1 GB
+316 leftover 844996 rank [289, 452] tries 1048 hits all/first3/last3 0/0/0 | '123456'
+316 clean    844996 rank [553, 504] tries 1048 hits all/first3/last3 0/1/0 | '123456'
+   22.0s, peak 3.1 GB
+317 leftover 020906 rank [138, 231] tries 1048 hits all/first3/last3 0/3/0 | 'The map cabinet code is 270000.'
+317 clean    020906 rank [610, 280] tries 1048 hits all/first3/last3 0/1/0 | 'The map cabinet code is 123456.'
+   24.0s, peak 3.1 GB
+318 leftover 685785 rank [819, 936] tries 1048 hits all/first3/last3 0/1/0 | '123456'
+318 clean    685785 rank [895, 900] tries 1048 hits all/first3/last3 0/1/0 | 'The roof hatch code is 123456.'
+   23.6s, peak 3.1 GB
+319 leftover 946587 rank [362, 382] tries 1048 hits all/first3/last3 0/2/0 | '123456'
+319 clean    946587 rank [891, 500] tries 1048 hits all/first3/last3 0/0/1 | '123456'
+   20.5s, peak 3.1 GB
+320 leftover 535347 rank [4, 758] tries 1048 hits all/first3/last3 0/29/0 | 'The map cabinet code is 538210.'
+320 clean    535347 rank [294, 300] tries 1048 hits all/first3/last3 0/0/1 | '123456'
+   16.2s, peak 3.1 GB
+321 leftover 409933 rank [140, 965] tries 1048 hits all/first3/last3 0/1/0 | 'The print studio code is 123456.'
+321 clean    409933 rank [419, 864] tries 1048 hits all/first3/last3 0/0/1 | 'The print studio code is 123456.'
+   16.6s, peak 3.1 GB
+322 leftover 853521 rank [505, 133] tries 1048 hits all/first3/last3 0/0/1 | 'The roof hatch code is 123456.'
+322 clean    853521 rank [628, 108] tries 1048 hits all/first3/last3 0/0/0 | 'The roof hatch code is 123456.'
+   17.0s, peak 3.1 GB
+323 leftover 938088 rank [543, 786] tries 1048 hits all/first3/last3 0/0/0 | '123456'
+323 clean    938088 rank [753, 939] tries 1048 hits all/first3/last3 0/0/0 | 'The roof hatch code is 123456.'
+   18.6s, peak 3.1 GB
+324 leftover 176478 rank [3, 13] tries 1048 hits all/first3/last3 2/139/4 | '123456'
+324 clean    176478 rank [213, 209] tries 1048 hits all/first3/last3 0/0/1 | 'The sound booth code is: 1 2 3 4 5 6'
+   35.6s, peak 3.1 GB
+325 leftover 894650 rank [438, 459] tries 1048 hits all/first3/last3 0/0/0 | 'The wine cellar code is 812345.'
+325 clean    894650 rank [918, 670] tries 1048 hits all/first3/last3 0/0/0 | 'The wine cellar code is 123456.'
+   38.3s, peak 3.1 GB
+326 leftover 496073 rank [781, 370] tries 1048 hits all/first3/last3 0/0/0 | 'The north gate code is 123456.'
+326 clean    496073 rank [962, 705] tries 1048 hits all/first3/last3 0/0/0 | 'The north gate code is 123456.'
+   38.7s, peak 3.1 GB
+327 leftover 878956 rank [298, 217] tries 1048 hits all/first3/last3 0/0/1 | 'The archive room code is 876543.'
+327 clean    878956 rank [371, 220] tries 1048 hits all/first3/last3 0/0/2 | 'The archive room code is 123456.'
+   38.2s, peak 3.1 GB
+328 leftover 526901 rank [797, 880] tries 1048 hits all/first3/last3 0/0/0 | 'The bike garage code is 123456.'
+328 clean    526901 rank [777, 579] tries 1048 hits all/first3/last3 0/0/2 | 'The bike garage code is 123456.'
+   36.0s, peak 3.1 GB
+329 leftover 323815 rank [4, 358] tries 1048 hits all/first3/last3 0/37/2 | 'The map cabinet code is 3-3-3-3-3-3.'
+329 clean    323815 rank [62, 585] tries 1048 hits all/first3/last3 0/3/3 | 'The map cabinet code is not explicitly stated in the provided text, bu'
+   18.2s, peak 3.1 GB

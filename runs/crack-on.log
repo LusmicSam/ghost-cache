@@ -1,0 +1,16 @@
+[gpurun] slot after 0s
+{'seed': 1, 'code': '596853', 'guess': '596853', 'right': True, 'skip': 0, 'bits': 0, 'tried': 8000, 'first3_rank': 6, 'best': 0.0014123664004728198, 'runner_up': 0.10817303508520126} 68s
+[gpurun] slot after 0s
+{'seed': 10, 'code': '034167', 'guess': '034167', 'right': True, 'skip': 0, 'bits': 0, 'tried': 10000, 'first3_rank': 8, 'best': 0.0012722803512588143, 'runner_up': 0.08290036022663116} 84s
+[gpurun] slot after 0s
+{'seed': 2, 'code': '096033', 'guess': '096033', 'right': True, 'skip': 1, 'bits': 0, 'tried': 2000, 'first3_rank': 0, 'best': 0.0012787249870598316, 'runner_up': 0.03086518496274948} 23s
+{'seed': 3, 'code': '621429', 'guess': None, 'right': False, 'skip': 1, 'bits': 0, 'tried': 6000, 'first3_rank': 200, 'best': 0.049158573150634766, 'runner_up': 0.049488723278045654} 60s
+[gpurun] slot after 0s
+{'seed': 2, 'code': '096033', 'guess': '096033', 'right': True, 'skip': 8, 'bits': 0, 'tried': 2000, 'first3_rank': 0, 'best': 0.001516501884907484, 'runner_up': 0.01276821456849575} 65s
+{'seed': 3, 'code': '621429', 'guess': '621429', 'right': True, 'skip': 8, 'bits': 0, 'tried': 2000, 'first3_rank': 0, 'best': 0.0010908576659858227, 'runner_up': 0.007291076704859734} 70s
+[gpurun] slot after 0s
+{'seed': 2, 'code': '096033', 'guess': '096033', 'right': True, 'skip': 32, 'bits': 0, 'tried': 2000, 'first3_rank': 0, 'best': 0.0013953136513009667, 'runner_up': 0.005797794088721275} 231s
+{'seed': 3, 'code': '621429', 'guess': '621429', 'right': True, 'skip': 32, 'bits': 0, 'tried': 2000, 'first3_rank': 0, 'best': 0.0012150347465649247, 'runner_up': 0.004574977792799473} 239s
+[gpurun] slot after 0s
+{'seed': 2, 'code': '096033', 'guess': '096033', 'right': True, 'skip': 1, 'bits': 4, 'tried': 2000, 'first3_rank': 0, 'best': 0.018581241369247437, 'runner_up': 0.08820006251335144} 17s
+{'seed': 3, 'code': '621429', 'guess': None, 'right': False, 'skip': 1, 'bits': 4, 'tried': 6000, 'first3_rank': 240, 'best': 0.1122996136546135, 'runner_up': 0.11268479377031326} 70s

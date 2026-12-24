@@ -1,0 +1,5 @@
+[gpurun] all slots after 66s
+{'clean': True, 'fillers': 8, 'seed': 20, 'code': '719589', 'guess': None, 'right': False, 'skip': 0, 'bits': 0, 'tried': 13000, 'first3_rank': 564, 'best': 0.49261969327926636, 'runner_up': 0.49433550238609314} 76s
+{'clean': True, 'fillers': 8, 'seed': 21, 'code': '438298', 'guess': None, 'right': False, 'skip': 0, 'bits': 0, 'tried': 13000, 'first3_rank': 614, 'best': 0.5262799859046936, 'runner_up': 0.5296381115913391} 78s
+{'clean': True, 'fillers': 8, 'seed': 22, 'code': '254402', 'guess': None, 'right': False, 'skip': 0, 'bits': 0, 'tried': 13000, 'first3_rank': 95, 'best': 0.5434873700141907, 'runner_up': 0.5449526906013489} 77s
+peak 2.2 GB

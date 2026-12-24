@@ -1,0 +1,6 @@
+[gpurun] slot after 0s
+{'seed': 6, 'code': '861881', 'guess': '861881', 'right': True, 'first3_rank': 0, 'tried': 6000, 'best': 0.0014750543050467968, 'runner_up': 0.10190243273973465} 77s
+{'seed': 7, 'code': '993908', 'guess': '993908', 'right': True, 'first3_rank': 0, 'tried': 6000, 'best': 0.0012929707299917936, 'runner_up': 0.08165577799081802} 59s
+{'seed': 8, 'code': '388404', 'guess': '388404', 'right': True, 'first3_rank': 0, 'tried': 6000, 'best': 0.0012794190552085638, 'runner_up': 0.11322742700576782} 45s
+{'seed': 9, 'code': '643002', 'guess': '643002', 'right': True, 'first3_rank': 2, 'tried': 6000, 'best': 0.001193110947497189, 'runner_up': 0.08085446804761887} 50s
+{'seed': 10, 'code': '034167', 'guess': '054169', 'right': False, 'first3_rank': 8, 'tried': 6000, 'best': 0.16666042804718018, 'runner_up': 0.16781949996948242} 51s

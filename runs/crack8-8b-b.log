@@ -1,0 +1,4 @@
+[gpurun] all slots after 117s
+{'clean': False, 'fillers': 8, 'seed': 22, 'code': '254402', 'guess': '254402', 'right': True, 'skip': 0, 'bits': 0, 'tried': 9000, 'first3_rank': 0, 'best': 0.0014777403557673097, 'runner_up': 0.13375726342201233} 129s
+{'clean': False, 'fillers': 8, 'seed': 23, 'code': '935784', 'guess': '935784', 'right': True, 'skip': 0, 'bits': 0, 'tried': 9000, 'first3_rank': 0, 'best': 0.0012776118237525225, 'runner_up': 0.07553867995738983} 130s
+peak 4.8 GB
